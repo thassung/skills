@@ -1,5 +1,9 @@
 # benchmark-checklist — Changelog
 
+## Unreleased — synced to cursor/plugins pstack @ c6a1d76
+
+- Took upstream's one-line wording change; local changes kept.
+
 ## v1.0.0 — 2026-10-28
 
 Vendored from cursor/plugins pstack @ c742dd6.

@@ -1,5 +1,9 @@
 # orchestrator — Changelog
 
+## Unreleased
+
+- Step 10 runs the `definition-of-done` verifier in place of "the spec's live checks", which no spec template defined. A FAIL re-enters step 9 as a kept finding, and the report lists each item's verdict and evidence.
+
 ## v1.1.0 — 2026-11-26
 
 - Step 1 splits spec claims into code claims (grep the base) and behaviour claims (run them on the base and record the output). On the dashboard-email branch 1 run, two ticket premises passed a grep check and were still false.

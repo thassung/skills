@@ -31,6 +31,7 @@
 | `correct` | After repeated mistakes -- encodes lessons in structure |
 | `show-me-your-work` | During long autonomous runs -- decision trail |
 | `benchmark-checklist` | Before reporting or acting on a measured perf number |
+| `definition-of-done` | Planning a code change -- you approve what done looks like and the proof for each item. End of `/implement-spec` and `/orchestrator` -- an agent that didn't write the code returns PASS, PASS+NOTES, or FAIL |
 | `post-mortem` | After a debug session lands a fix -- the engineering record |
 
 ## Parallel and Adversarial (user-invoked)
@@ -51,7 +52,7 @@ Default fan-out is four subagents, one each on haiku, sonnet, opus, and fable, u
 | `/maintain-verification-skill` | Periodic audit that the verify skill and feature map still match the app |
 | `/create-formal-verification-skill` | Prove an invariant or model-check a race where tests reach least |
 | `/maintain-formal-verification-skill` | Code changed under formal verification -- realign model, rerun |
-| `/statechart` | Check a TLA+ state model and draw it; shows the bug as a path. Linux, macOS, or WSL only; needs `mise` |
+| `/statechart` | Check a TLA+ state model or a Lean 4 proof and draw it; shows the bug as a path. Needs `mise`; on native Windows run `node <skill>/scripts/statechart.ts` |
 
 ## Team Process (user-invoked)
 

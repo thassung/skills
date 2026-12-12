@@ -35,6 +35,11 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**.
 
-8. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. Call the Skill tool with `definition-of-done` and run its Verify section on the integration branch.
+   - A `FAIL` goes back to a single **implementer subagent** with the verdict's evidence as the repro. Then run Verify again.
+   - A `NOT RUN` item goes to the user, who decides whether to accept it.
+   - Continue once the verdict is `PASS` or `PASS+NOTES`.
 
-9. Clean up all **implementer subagent** worktrees.
+9. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch with the verdict per Definition of Done item and its evidence.
+
+10. Clean up all **implementer subagent** worktrees.

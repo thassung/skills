@@ -1,5 +1,9 @@
 # interrogate — Changelog
 
+## v1.3.0 — 2026-11-26
+
+- Repros must assert the value they claim, and Verify reads each repro before rerunning it. On the dashboard branch-1 run, an adversary refuted a real limitation with a print-only test that passed.
+
 ## v1.2.0 — 2026-10-29
 
 - Points at `~/.claude/skills/arena/SKILL.md` by path for the phases it reuses; `arena` is user-invoked and cannot be loaded as a skill.

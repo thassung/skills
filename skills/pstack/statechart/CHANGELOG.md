@@ -1,5 +1,10 @@
 # statechart — Changelog
 
+## Unreleased — synced to cursor/plugins pstack @ c6a1d76
+
+- Took upstream's Lean 4 proof support (`scripts/lean/`), native-Windows process cleanup (`kill.ts`, `janitor.ts`), and script fixes. `scripts/test/` stays dropped.
+- Native Windows now works: on 2026-12-12 a two-state TLA+ spec ran end to end with Node 24.22.1 and mise 2026.10.12 (TLC, chart.mmd, exit 0). Lean mode is untested here.
+
 ## v1.0.0 — 2026-10-28
 
 Vendored from cursor/plugins pstack @ c742dd6.

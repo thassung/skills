@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- definition-of-done (custom, model-invoked), adapted from pstack's `poteto-mode`:
+  - The user approves what done means while planning: observable outcomes, each with its proof.
+  - The spec, tickets and wayfinder map carry it.
+  - Before finishing, a verifier that didn't write the code returns PASS, PASS+NOTES or FAIL.
+- Wired into the skills:
+  - grill-with-docs and wayfinder ask the definition-of-done question.
+  - to-spec gains a Definition of Done section, and to-tickets names the items each ticket proves.
+  - implement-spec (new step 8) and orchestrator (step 10, replacing the undefined "live checks") run the verifier.
+  - ask-matt explains the whole flow.
+
+### Fixed
+- Backported edits made directly to deployed skills, which a forced redeploy would have overwritten:
+  - feature-tracker: the one-session-per-feature rule.
+  - pr: evidence runs on the branch merged with the base tip.
+  - interrogate: v1.3.0, where repros must assert the claimed value.
+
+### Changed
+- pstack synced from c742dd6 to c6a1d76 (cursor/plugins main, 2026-12). Unmodified skills took upstream as-is: 14 principles shortened, and `sharpen` and `unslop` reworded. Modified skills got three-way merges:
+  - benchmark-checklist, blast-radius, technical-writing: merged cleanly.
+  - show-me-your-work: merged, and the "another vendor's model" reviewer was adapted to a different Claude model.
+  - statechart: gains Lean 4 proofs and native-Windows support, and `scripts/test/` stays dropped.
+  - arena, recall, swarm: upstream changed only Cursor model routing, so the local Claude Code versions are kept.
+- New upstream skills `no-prose` and `reframe` are not vendored yet.
+
 ## v1.2.0 — 2026-11-26
 
 ### Added

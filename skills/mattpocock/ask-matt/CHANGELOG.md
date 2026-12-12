@@ -1,5 +1,9 @@
 # ask-matt — Changelog
 
+## Unreleased
+
+- Main flow explains the definition of done: settled in grilling and approved by the user, recorded by to-spec and to-tickets, and checked by the independent verifier in implement-spec and orchestrator.
+
 ## v1.3.0 — 2026-11-26
 
 - "Pick a mode" no longer sends every new feature to rebuild: a feature that plugs into an existing seam is surgical.

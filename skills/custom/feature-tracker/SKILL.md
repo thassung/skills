@@ -50,7 +50,9 @@ A feature is keyed by a stable **slug** (branch last segment: `nsung/0507/multi-
 
 4. **Scope debt and decisions.** Still relevant after merge → `_shared/`; feature-only → `<slug>/`; unsure → `_shared/`. ADR-worthy decisions belong in `docs/adr/`; the decisions page *links* them by number and keeps only the one-line what.
 
-5. **Tech-debt lifecycle.** Open debt carries `Status: open` or `Status: blocked`. On resolution set `Status: resolved YYYY-MM-DD` and **keep the entry**: the page answers "what survived?" at a glance. Decisions accumulate the same way.
+5. **One session per feature.** Before a long or outward step (a Docker test suite, a push, a PR), check the linked sessions (`list_sessions {linked: true}` or the "Linked sessions now" note) for another session on the same slug. If one is working or was active in the last hour, stop and ask the user which session continues: two sessions on one branch race on its worktrees, test databases and PR text.
+
+6. **Tech-debt lifecycle.** Open debt carries `Status: open` or `Status: blocked`. On resolution set `Status: resolved YYYY-MM-DD` and **keep the entry**: the page answers "what survived?" at a glance. Decisions accumulate the same way.
 
 ## Tickets and investigation maps
 

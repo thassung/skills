@@ -14,18 +14,18 @@ skills/
   pstack/            17 skills + 24 principles from cursor/plugins (pstack)
   osmani/            4 skills from addyosmani/agent-skills
   thananon/          5 pre-existing skills
-  custom/            4 custom skills (incl. the working-mode switch)
+  custom/            5 custom skills (incl. the working-mode switch and definition of done)
 ```
 
-## Skills (57, plus 24 principles)
+## Skills (58, plus 24 principles)
 
 | Source | Skills | Count |
 |---|---|---|
-| mattpocock/skills v1.3.1 | ask-matt*, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs, grilling, handoff, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro*, setup-matt-pocock-skills, tdd, teach, to-questionnaire, to-spec, to-tickets, triage, wait-what, wayfinder, wizard, writing-for-agents* | 27 |
+| mattpocock/skills v1.3.1 | ask-matt*, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs*, grilling, handoff, implement, implement-spec*, improve-codebase-architecture, pr*, prototype, research, retro*, setup-matt-pocock-skills, tdd, teach, to-questionnaire, to-spec*, to-tickets*, triage, wait-what, wayfinder*, wizard, writing-for-agents* | 27 |
 | cursor/plugins (pstack) | arena*, benchmark-checklist*, blast-radius*, bro, correct*, create-formal-verification-skill, create-verification-skill*, interrogate*, maintain-formal-verification-skill, maintain-verification-skill*, recall*, sharpen, show-me-your-work*, statechart*, swarm*, technical-writing, unslop | 17 |
 | addyosmani/agent-skills | ci-cd-and-automation*, constraint-driven-development*, observability-and-instrumentation*, shipping-and-launch* | 4 |
 | thananon | debug-mantra, diagram-design*, management-talk*, post-mortem*, scrutinize* | 5 |
-| custom | feature-tracker*, mode, orchestrator, wrap-up* | 4 |
+| custom | definition-of-done, feature-tracker*, mode, orchestrator, wrap-up* | 5 |
 
 \* = modified from upstream (see each skill's CHANGELOG.md). pstack skills that came from Cursor were adapted to Claude Code: model routing, Agent tool options, and `.cursor/` paths.
 
@@ -33,14 +33,14 @@ skills/
 
 **Principles** (`skills/pstack/principle-*`): one rule per skill, all user-invoked. `CLAUDE.md` indexes the shared ones and the mode skills name the mode-specific ones; Claude reads the full rule on demand.
 
-**statechart** runs on Linux, macOS, or WSL only: its scripts spawn `/bin/sh` and signal Unix process groups, so native Windows (Git Bash included) fails. It needs Node 22.18+ (22.x line) or 23.6+, Bun 1.1.5+, or Deno 2+, plus `mise`, which installs Java and TLC on first run.
+**statechart** checks TLA+ models with TLC and, since the c6a1d76 sync, Lean 4 proofs. It needs Node 22.18+ (22.x line) or 23.6+, Bun 1.1.5+, or Deno 2+, plus `mise`, which installs Java and TLC on first run. On native Windows run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts`. Lean mode needs Lean `v4.34.1`.
 
 ### Invocation modes
 
 A skill is user-invoked when its `SKILL.md` frontmatter has `disable-model-invocation: true`. Without that line, Claude can also trigger it automatically.
 
 **Model-invoked** (Claude auto-detects when to use):
-benchmark-checklist, blast-radius, code-review, codebase-design, correct, debug-mantra, diagnosing-bugs, domain-modeling, feature-tracker, grilling, mode, post-mortem, pr, prototype, research, scrutinize, show-me-your-work, tdd, wizard, wrap-up
+benchmark-checklist, blast-radius, code-review, codebase-design, correct, debug-mantra, definition-of-done, diagnosing-bugs, domain-modeling, feature-tracker, grilling, mode, post-mortem, pr, prototype, research, scrutinize, show-me-your-work, tdd, wizard, wrap-up
 
 **User-invoked** (`/command` only, zero context cost at rest):
 arena, ask-matt, bro, ci-cd-and-automation, constraint-driven-development, create-formal-verification-skill, create-verification-skill, diagram-design, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, interrogate, maintain-formal-verification-skill, maintain-verification-skill, management-talk, observability-and-instrumentation, orchestrator, recall, retro, setup-matt-pocock-skills, sharpen, shipping-and-launch, statechart, swarm, teach, technical-writing, to-questionnaire, to-spec, to-tickets, triage, unslop, wait-what, wayfinder, writing-for-agents, plus all 24 `principle-*` skills

@@ -16,6 +16,8 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
+Copy the user-approved definition of done from the conversation. If none was approved, call the Skill tool with "definition-of-done", draft one per its Plan section, and get the user's approval before publishing. That one question is the exception to "don't interview".
+
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
@@ -39,6 +41,12 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 </user-story-example>
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
+
+## Definition of Done
+
+The user-approved items, numbered. Each item is an outcome the user can observe, plus the proof that will show it. An independent verifier checks these before the work is called done.
+
+1. <observable outcome>: <proof, e.g. before/after screenshot of the flow, repro output, benchmark numbers>
 
 ## Implementation Decisions
 
