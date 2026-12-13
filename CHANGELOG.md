@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.3.0 — 2026-12-13
 
 ### Added
 - definition-of-done (custom, model-invoked), adapted from pstack's `poteto-mode`:
