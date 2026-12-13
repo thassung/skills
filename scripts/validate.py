@@ -67,7 +67,46 @@ for n in sorted(non_principle):
     if not re.search(rf"/{re.escape(n)}\b|`{re.escape(n)}`", cheatsheet):
         errors.append(f"docs/cheatsheet.md: does not name '{n}'")
 
-# 5. --live: the deployed copy matches the repo.
+# 5. Every reference to a skill or agent resolves, so a renamed or unvendored skill fails here and not mid-run.
+agents = {f.stem for f in ROOT.glob("agents/*/*.md")}
+BUILTIN_AGENTS = {"general-purpose", "Explore", "Plan"}
+# Upstream names that verbatim principle files cite but this repo does not vendor.
+KNOWN_UNVENDORED = {"typescript-best-practices"}
+def resolves(n):
+    return n in skills or f"principle-{n}" in skills or n in agents or n in KNOWN_UNVENDORED
+for f in [ROOT / "CLAUDE.md", *sorted(ROOT.glob("skills/*/*/**/*.md")), *sorted(ROOT.glob("agents/*/*.md"))]:
+    if f.name == "CHANGELOG.md":
+        continue
+    for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        refs = [n for seg in re.findall(r"Skill tool[^.\n]*", line) for n in re.findall(r'["`]([a-z][a-z0-9-]+)["`]', seg)]
+        refs += re.findall(r"~/\.claude/skills/([a-z0-9-]+)/", line)
+        refs += re.findall(r"the \*\*([a-z][a-z0-9-]+)\*\* (?:principle )?skill", line)
+        refs += [n for n in re.findall(r'subagent_type: ?"([A-Za-z-]+)"', line) if n not in BUILTIN_AGENTS]
+        for n in refs:
+            if not resolves(n):
+                errors.append(f"{f.relative_to(ROOT)}:{i}: references '{n}', which is not a skill or agent in this repo")
+
+# 6. Context budget: what loads every session stays small. Model-invoked descriptions load in every session's skill list.
+ALWAYS_ON_BUDGET = 14_000
+always_on = len((ROOT / "CLAUDE.md").read_bytes())
+for f in sorted(ROOT.glob("skills/*/*/SKILL.md")):
+    if not skills[f.parent.name]:
+        m = re.search(r"^description:\s*(.*)$", frontmatter(f), re.M)
+        always_on += len(m.group(1).encode("utf-8")) if m else 0
+if always_on > ALWAYS_ON_BUDGET:
+    errors.append(f"always-on context is {always_on} bytes (CLAUDE.md + model-invoked descriptions), over the {ALWAYS_ON_BUDGET}-byte budget")
+
+# 7. Agents: frontmatter name matches the file, and the manifest tracks each one.
+import json
+manifest_agents = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8")).get("agents", {})
+for f in sorted(ROOT.glob("agents/*/*.md")):
+    m = re.search(r"^name:\s*(\S+)", frontmatter(f), re.M)
+    if not m or m.group(1) != f.stem:
+        errors.append(f"{f.relative_to(ROOT)}: frontmatter name must be '{f.stem}'")
+    if f.stem not in manifest_agents:
+        errors.append(f"manifest.json: agent '{f.stem}' missing from \"agents\"")
+
+# 8. --live: the deployed copy matches the repo.
 if LIVE:
     target = Path.home() / ".claude"
     def same_tree(a, b):
@@ -85,6 +124,12 @@ if LIVE:
             errors.append(f"live: {src.name} has a nested copy at {dst / src.name}")
         elif not same_tree(src, dst):
             errors.append(f"live: {src.name} differs from the repo")
+    for src in sorted(ROOT.glob("agents/*/*.md")):
+        dst = target / "agents" / src.name
+        if not dst.is_file():
+            errors.append(f"live: agent {src.stem} not deployed")
+        elif not filecmp.cmp(src, dst, shallow=False):
+            errors.append(f"live: agent {src.stem} differs from the repo")
     if not filecmp.cmp(ROOT / "CLAUDE.md", target / "CLAUDE.md", shallow=False):
         errors.append("live: CLAUDE.md differs from the repo")
 

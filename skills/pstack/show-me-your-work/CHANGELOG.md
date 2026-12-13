@@ -2,6 +2,7 @@
 
 ## Unreleased — synced to cursor/plugins pstack @ c6a1d76
 
+- Dropped the pointer to the Subagents section of `poteto-mode`, which is not vendored.
 - Took upstream's wording. Upstream now wants the final reviewer on "another vendor's model"; Claude Code offers only Claude models, so it's `fable` for Opus work, otherwise `opus`, and the reviewer says it shares the family (same rule as arena).
 
 ## v1.2.0 — 2026-10-29

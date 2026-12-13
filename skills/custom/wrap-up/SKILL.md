@@ -16,12 +16,13 @@ Ask before touching any files or reading any code:
 > Before wrapping up, want to run any of these first?
 > Reply with numbers, or `none` to skip.
 >
-> 1. `/scrutinize` — adversarial review (fresh-context doubt)
-> 2. `/security-review` — security audit
-> 3. `/management-talk` — stakeholder narrative
-> 4. `/shipping-and-launch` — staged rollout checklist (if deploying)
+> 1. `/no-comments` — strip comments from the diff before review (fresh agent, keeps only a short keep-list)
+> 2. `/scrutinize` — adversarial review (fresh-context doubt)
+> 3. `/security-review` — security audit
+> 4. `/management-talk` — stakeholder narrative
+> 5. `/shipping-and-launch` — staged rollout checklist (if deploying)
 
-Wait for the answer. Invoke each chosen skill and return here after it finishes.
+Wait for the answer. Run the chosen skills in menu order, so comments are gone before any review reads the diff, and return here after each finishes. `no-comments` is user-invoked, so the Skill tool refuses it: the user's pick here is the invocation, so read `~/.claude/skills/no-comments/SKILL.md` and follow it. Invoke the others through the Skill tool.
 
 ---
 

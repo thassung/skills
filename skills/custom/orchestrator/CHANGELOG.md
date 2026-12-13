@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- "Where the reviews run" no longer claims a subagent cannot spawn subagents (a 2026-12-12 test showed it can). Reviews still run in the orchestrator thread, so each verdict arrives first-hand, and never in an implementer.
+- Step 9 no longer says step 6 names `attack-the-premise`; the brief names it.
 - Step 10 runs the `definition-of-done` verifier in place of "the spec's live checks", which no spec template defined. A FAIL re-enters step 9 as a kept finding, and the report lists each item's verdict and evidence.
 
 ## v1.1.0 — 2026-11-26

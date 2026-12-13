@@ -69,6 +69,11 @@ Default fan-out is four subagents, one each on haiku, sonnet, opus, and fable, u
 /improve-codebase-architecture -> generates ideas -> main flow
 ```
 
+| Command | What it does |
+|---|---|
+| `/no-comments` | Before review: the `comment-sicko` agent checks every comment in the changed functions (`git diff -W`) against the Comments and names rules in the `mode` skill. Narration, stale comments and bare orders go. Reasons and outside constraints stay. It edits comments only: code fixes and renames come back as proposals |
+| `/why` | Why is X this way: answers from commits and PR discussions, with citations, marking its own guesses |
+
 ## Writing
 
 | Skill | When |
@@ -114,8 +119,8 @@ Every code change runs in one of two modes. Claude picks one per task with the `
 
 | Command | Effect |
 |---|---|
-| `/mode surgical` | Force surgical for the rest of the conversation: hotfixes, bugfixes, small changes to behavior that mostly works |
-| `/mode rebuild` | Force rebuild for the rest of the conversation: new features, new versions of a feature, revamps, migrations |
+| `/mode surgical` | Force surgical for the rest of the conversation: hotfixes, bugfixes, small changes, and new features that plug into a seam the code already has |
+| `/mode rebuild` | Force rebuild for the rest of the conversation: features that need a data shape, seam, or module the code lacks, new versions of a feature, revamps, migrations |
 | `/mode default` | Clear a forced mode; Claude picks per task again (when unsure it starts surgical and escalates) |
 | `/mode` | Show the mode in effect and the choices |
 
@@ -125,10 +130,10 @@ After a long session gets compacted, a forced mode may need re-typing. `/ask-mat
 
 | Material | Loaded |
 |---|---|
-| `CLAUDE.md`: shared rules, the mode router, the index of shared principles | Every session (6.8 KB) |
-| `mode` skill router | When a mode is picked or forced (1.2 KB) |
-| `surgical.md` or `rebuild.md` | Only the chosen one (surgical 1.7 KB, rebuild 2.6 KB) |
-| Five rebuild principle files: redesign, subtract, outcome-oriented, laziness, sequence | When rebuild starts (5.0 KB) |
+| `CLAUDE.md`: shared rules, the mode router, the index of shared principles | Every session |
+| `mode` skill router | When a mode is picked or forced |
+| `surgical.md` or `rebuild.md` | Only the chosen one |
+| Five rebuild principle files: redesign, subtract, outcome-oriented, laziness, sequence | When rebuild starts, plus the planning principles `rebuild.md` names when planning |
 | Any other `principle-*` file | Only when its trigger fits, or you type `/principle-<name>` |
 
 ### Which principle belongs where

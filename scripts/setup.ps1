@@ -70,6 +70,24 @@ foreach ($group in $groups) {
 }
 if (-not $DryRun) { Set-Content -Path $marker -Value $repoSkills -Encoding utf8 }
 
+# Deploy agents (flatten source-group folders: agents/pstack/comment-sicko.md -> ~/.claude/agents/comment-sicko.md)
+$AgentsSource = Join-Path $RepoRoot "agents"
+$AgentsTarget = Join-Path $ClaudeDir "agents"
+if (Test-Path $AgentsSource) {
+    Write-Host ""
+    Write-Host "Agents:" -ForegroundColor Cyan
+    if (-not (Test-Path $AgentsTarget) -and -not $DryRun) { New-Item -ItemType Directory -Path $AgentsTarget -Force | Out-Null }
+    foreach ($agent in Get-ChildItem -Path $AgentsSource -Recurse -Filter *.md) {
+        $dest = Join-Path $AgentsTarget $agent.Name
+        if ((Test-Path $dest) -and -not $Force) {
+            Write-Host "  SKIP  $($agent.Name) (exists, use -Force to overwrite)" -ForegroundColor Yellow
+        } else {
+            Write-Host "  COPY  $($agent.Directory.Name)/$($agent.Name)" -ForegroundColor Green
+            if (-not $DryRun) { Copy-Item -Path $agent.FullName -Destination $dest -Force }
+        }
+    }
+}
+
 # Deploy CLAUDE.md
 Write-Host ""
 Write-Host "Config:" -ForegroundColor Cyan

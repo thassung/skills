@@ -9,10 +9,14 @@ Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 ```md
 # {Short title of the decision}
 
+Date: {YYYY-MM-DD}
+
 {1-3 sentences: what's the context, what did we decide, and why.}
+
+Re-check: {optional: a command or observation that shows whether the reason still holds}
 ```
 
-That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections.
+That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why*, not in filling out sections. The date and the reason let a later reader test whether the decision still holds, rather than taking it as permanent. Add `Re-check:` when the reason is something a run can test, such as "the serializer can't handle Decimal". An ADR without one is checked the way "When a change contradicts an ADR" in [SKILL.md](./SKILL.md) describes.
 
 ## Optional sections
 

@@ -12,6 +12,13 @@
   - to-spec gains a Definition of Done section, and to-tickets names the items each ticket proves.
   - implement-spec (new step 8) and orchestrator (step 10, replacing the undefined "live checks") run the verifier.
   - ask-matt explains the whole flow.
+- `mode` gains **Comments and names**, the rules for writing code in both modes: name new code so it says what it does; comment only what code can't say (license, outside constraints, public API docs, the reason for a non-obvious choice and when to redo it); encode constraints, never observations; re-read comments in any function you change. `/no-comments` checks the same list, scopes by `git diff -W`, edits comments only (code fixes and renames become proposals), and keeps a stated reason it is unsure about. A blind A/B test against the upstream-adapted version scored 248/295 vs 169/295. It keeps lint, type and compiler directives in place (a third blind round: checks still pass 70/70 vs 55/70).
+- `wrap-up` offers `/no-comments` first; `ask-matt` explains `/no-comments`, `/why` and the ADR rule.
+- pstack `no-comments` and `why` (user-invoked) and the `comment-sicko` agent. `setup.ps1` now deploys `agents/` to `~/.claude/agents/`.
+- validate.sh checks:
+  - every reference to a skill or agent resolves (Skill tool calls, `~/.claude/skills/<name>/` paths, "the **x** skill", `subagent_type`);
+  - what loads every session (CLAUDE.md plus model-invoked descriptions) stays under 14,000 bytes;
+  - agents have matching names and manifest entries, and `--live` diffs them.
 
 ### Fixed
 - Backported edits made directly to deployed skills, which a forced redeploy would have overwritten:
@@ -20,12 +27,19 @@
   - interrogate: v1.3.0, where repros must assert the claimed value.
 
 ### Changed
+- ADRs: one rule in `domain-modeling`, "When a change contradicts an ADR", replaces "respect ADRs" in tdd, to-spec, to-tickets and triage and "should not re-litigate" in improve-codebase-architecture. Check the reason, flag it with evidence if it fails, and ask before acting against it. ADR-FORMAT gains `Date:` and an optional `Re-check:`.
+- Stale facts fixed:
+  - The `mode` description now matches CLAUDE.md: features that fit the existing design are surgical.
+  - orchestrator no longer claims a subagent cannot spawn subagents (tested: it can), and step 9 no longer cites a step 6 line that doesn't exist.
+  - to-spec and to-tickets templates gain the `Mode:` slot the mode skill expects.
+  - show-me-your-work drops its pointer to the unvendored poteto-mode.
+  - The cheatsheet drops byte sizes that had drifted.
 - pstack synced from c742dd6 to c6a1d76 (cursor/plugins main, 2026-12). Unmodified skills took upstream as-is: 14 principles shortened, and `sharpen` and `unslop` reworded. Modified skills got three-way merges:
   - benchmark-checklist, blast-radius, technical-writing: merged cleanly.
   - show-me-your-work: merged, and the "another vendor's model" reviewer was adapted to a different Claude model.
   - statechart: gains Lean 4 proofs and native-Windows support, and `scripts/test/` stays dropped.
   - arena, recall, swarm: upstream changed only Cursor model routing, so the local Claude Code versions are kept.
-- New upstream skills `no-prose` and `reframe` are not vendored yet.
+- New upstream skills `no-prose` and `reframe` are not vendored yet; `no-comments` and `why` are (see Added).
 
 ## v1.2.0 — 2026-11-26
 

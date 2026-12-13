@@ -9,20 +9,21 @@ CLAUDE.md            Agent guidelines (deployed to ~/.claude/)
 scripts/             Setup and maintenance scripts
 docs/                Cheatsheet and reference docs
 manifest.json        Upstream provenance tracking
+agents/              Subagent definitions (pstack/comment-sicko), deployed to ~/.claude/agents/
 skills/
   mattpocock/        27 skills from mattpocock/skills v1.3.1
-  pstack/            17 skills + 24 principles from cursor/plugins (pstack)
+  pstack/            19 skills + 24 principles from cursor/plugins (pstack)
   osmani/            4 skills from addyosmani/agent-skills
   thananon/          5 pre-existing skills
   custom/            5 custom skills (incl. the working-mode switch and definition of done)
 ```
 
-## Skills (58, plus 24 principles)
+## Skills (60, plus 24 principles)
 
 | Source | Skills | Count |
 |---|---|---|
-| mattpocock/skills v1.3.1 | ask-matt*, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs*, grilling, handoff, implement, implement-spec*, improve-codebase-architecture, pr*, prototype, research, retro*, setup-matt-pocock-skills, tdd, teach, to-questionnaire, to-spec*, to-tickets*, triage, wait-what, wayfinder*, wizard, writing-for-agents* | 27 |
-| cursor/plugins (pstack) | arena*, benchmark-checklist*, blast-radius*, bro, correct*, create-formal-verification-skill, create-verification-skill*, interrogate*, maintain-formal-verification-skill, maintain-verification-skill*, recall*, sharpen, show-me-your-work*, statechart*, swarm*, technical-writing, unslop | 17 |
+| mattpocock/skills v1.3.1 | ask-matt*, code-review, codebase-design, diagnosing-bugs, domain-modeling*, grill-me, grill-with-docs*, grilling, handoff, implement, implement-spec*, improve-codebase-architecture*, pr*, prototype, research, retro*, setup-matt-pocock-skills*, tdd*, teach, to-questionnaire, to-spec*, to-tickets*, triage*, wait-what, wayfinder*, wizard, writing-for-agents* | 27 |
+| cursor/plugins (pstack) | arena*, benchmark-checklist*, blast-radius*, bro, correct*, create-formal-verification-skill, create-verification-skill*, interrogate*, maintain-formal-verification-skill, maintain-verification-skill*, no-comments*, recall*, sharpen, show-me-your-work*, statechart*, swarm*, technical-writing, unslop, why* | 19 |
 | addyosmani/agent-skills | ci-cd-and-automation*, constraint-driven-development*, observability-and-instrumentation*, shipping-and-launch* | 4 |
 | thananon | debug-mantra, diagram-design*, management-talk*, post-mortem*, scrutinize* | 5 |
 | custom | definition-of-done, feature-tracker*, mode, orchestrator, wrap-up* | 5 |
@@ -43,7 +44,7 @@ A skill is user-invoked when its `SKILL.md` frontmatter has `disable-model-invoc
 benchmark-checklist, blast-radius, code-review, codebase-design, correct, debug-mantra, definition-of-done, diagnosing-bugs, domain-modeling, feature-tracker, grilling, mode, post-mortem, pr, prototype, research, scrutinize, show-me-your-work, tdd, wizard, wrap-up
 
 **User-invoked** (`/command` only, zero context cost at rest):
-arena, ask-matt, bro, ci-cd-and-automation, constraint-driven-development, create-formal-verification-skill, create-verification-skill, diagram-design, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, interrogate, maintain-formal-verification-skill, maintain-verification-skill, management-talk, observability-and-instrumentation, orchestrator, recall, retro, setup-matt-pocock-skills, sharpen, shipping-and-launch, statechart, swarm, teach, technical-writing, to-questionnaire, to-spec, to-tickets, triage, unslop, wait-what, wayfinder, writing-for-agents, plus all 24 `principle-*` skills
+arena, ask-matt, bro, ci-cd-and-automation, constraint-driven-development, create-formal-verification-skill, create-verification-skill, diagram-design, grill-me, grill-with-docs, handoff, implement, implement-spec, improve-codebase-architecture, interrogate, maintain-formal-verification-skill, maintain-verification-skill, management-talk, no-comments, observability-and-instrumentation, orchestrator, recall, retro, setup-matt-pocock-skills, sharpen, shipping-and-launch, statechart, swarm, teach, technical-writing, to-questionnaire, to-spec, to-tickets, triage, unslop, wait-what, wayfinder, why, writing-for-agents, plus all 24 `principle-*` skills
 
 ## Setup on a new machine
 

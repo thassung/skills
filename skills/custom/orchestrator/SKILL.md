@@ -16,7 +16,7 @@ Communicate with subagents through **context pointers** (the spec, tickets, rese
 
 ## Where the reviews run
 
-`scrutinize` and `code-review` each spawn their own fresh-context subagents, and a subagent cannot spawn subagents. So **you run these skills yourself** through the Skill tool, in the orchestrator's thread. `interrogate` also spawns its own, but only the user can start it (`disable-model-invocation`), so you ask for it (step 9). Never hand one to a subagent: it would run degraded, without the fresh-context step that gives it value. Keep your context small by reading only each review's findings, not its working.
+`scrutinize` and `code-review` each spawn their own fresh-context subagents. **You run these skills yourself** through the Skill tool, in the orchestrator's thread, so each verdict reaches you first-hand and not as a subagent's summary. `interrogate` also spawns its own, but only the user can start it (`disable-model-invocation`), so you ask for it (step 9). Never hand a review to an implementer: an author checks what it meant to build. Keep your context small by reading only each review's findings, not its working.
 
 ## Steps
 
@@ -58,7 +58,7 @@ Communicate with subagents through **context pointers** (the spec, tickets, rese
    3. Merge the findings and drop duplicates. A finding is **kept** only if it has a repro: a failing test or command output that shows the wrong behavior. A finding without one is not fixed. List it for the user as unproven and move on. This is what stops a reviewer that is told to find problems from making the loop chase invented ones.
    4. Fix the kept findings in a **single implementer subagent**, repro first: it commits each failing repro as a test, then makes it pass with `tdd`, then runs the full test suite. Merge it through a merger subagent.
       - When a finding is about bad input (null, empty, wrong type, an unexpected character), the brief names `boundary-discipline`: validate the input once, where it enters, and let the code behind it trust that shape. Per-input patches deeper in the code come back as new findings next iteration.
-      - When a finding recurs after a fix, the escalation in step 6 also names `attack-the-premise`: the next fix tests the shared premise of the earlier ones, not another instance.
+      - When a finding recurs after a fix, the brief names `attack-the-premise`: the next fix tests the shared premise of the earlier ones, not another instance.
    5. Re-review only the fix diff and the surface it touched, not the whole branch again, with `code-review` and `scrutinize`. A fix diff of a few behaviour-preserving lines gets one fresh-context reviewer whose contract carries both the spec and the standards; log that. A full re-review of an unchanged branch will always turn up something new. Ask for `/interrogate` again only if the fix touched a surface it had flagged.
    6. Stop when an iteration yields no kept findings. Stop and escalate to the user, with the open findings, if iteration 5 still has any, or if a finding recurs after being fixed, or if the suite fails after a fix. Do not ship past the cap.
 

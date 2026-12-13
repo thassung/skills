@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Main flow explains `/no-comments` (before review, offered first by `/wrap-up`), `/why`, and the ADR rule in `domain-modeling`.
 - Main flow explains the definition of done: settled in grilling and approved by the user, recorded by to-spec and to-tickets, and checked by the independent verifier in implement-spec and orchestrator.
 
 ## v1.3.0 — 2026-11-26

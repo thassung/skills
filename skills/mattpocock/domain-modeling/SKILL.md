@@ -72,3 +72,14 @@ Only offer to create an ADR when all three are true:
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
 If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+
+## When a change contradicts an ADR
+
+An ADR records a team decision and the reason behind it. The reason can go stale. The decision is still the team's to change, not the agent's.
+
+1. **Check the reason.** If the ADR has a `Re-check:` line, run it. Otherwise test the reason against the code with a run wherever a run can test it.
+2. **If the reason still holds,** follow the ADR and name it as the constraint.
+3. **If the reason fails, or no run can test it** (compliance, cost, org policy), don't obey it silently and don't override it silently. Flag it with the evidence ("_Contradicts ADR-0007 (event-sourced orders), but worth reopening because…_"), recommend the right change, and ask the user before going against the ADR. Asking here is deliberate even on reversible work, because the ADR is someone else's decision.
+4. **On the user's yes,** write a new ADR that supersedes the old one, and set the old one's Status to `superseded by ADR-NNNN`.
+
+Even when the re-check fails, ask before changing behaviour other people rely on: output formats, APIs, stored data.
