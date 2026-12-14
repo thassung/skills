@@ -15,3 +15,6 @@ statusline.mjs
 
 # Plugin-managed hooks (deployed by plugins themselves)
 hooks/
+
+# Local working notes
+.scratch/
