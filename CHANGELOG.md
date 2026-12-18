@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- mattpocock synced from v1.3.1 to main (349eb10, 2026-12). Unmodified skills took upstream as-is: subagents start with a fresh context, not a fork (code-review, grilling, improve-codebase-architecture, wayfinder, implement-spec), implement reviews every commit of the session, code-review searches for every standards file and includes untracked files, grilling words questions so "yes" accepts the recommendation, tdd adds the mock-drift anti-pattern, plus tracker fixes in setup-matt-pocock-skills, to-tickets and wayfinder. Modified skills were patched, with hand merges where hunks overlapped ours:
+  - domain-modeling: our ADR rule's last step now defers to upstream's "When a decision changes" (new ADR, old one deleted) instead of a `superseded` Status.
+  - implement-spec: upstream's PR-body rewrite and review-report comment run after our definition-of-done Verify.
+  - ask-matt, retro, to-tickets, wayfinder: upstream wording merged around our edits.
+- osmani synced from aeac41d to 57d90c8. Skills take upstream as-is and stay user-invoked:
+  - shipping-and-launch and observability-and-instrumentation now bundle their checklists under `references/shared/`. This fixes links to `../../references/`, which never resolved once deployed.
+  - constraint-driven-development gains `scripts/quality-gate.mjs` (semgrep and axe can exit 0 on findings), and floor-guard findings name `file:line` instead of quoting the line.
+  - ci-cd-and-automation: actions v6, and the rollback example no longer interpolates input into the shell.
+- pstack checked: no changes under `pstack/` since c6a1d76.
+
 ## v1.3.0 — 2026-12-13
 
 ### Added

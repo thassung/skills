@@ -11,7 +11,7 @@ docs/                Cheatsheet and reference docs
 manifest.json        Upstream provenance tracking
 agents/              Subagent definitions (pstack/comment-sicko), deployed to ~/.claude/agents/
 skills/
-  mattpocock/        27 skills from mattpocock/skills v1.3.1
+  mattpocock/        27 skills from mattpocock/skills (main, 349eb10)
   pstack/            19 skills + 24 principles from cursor/plugins (pstack)
   osmani/            4 skills from addyosmani/agent-skills
   thananon/          5 pre-existing skills
@@ -22,7 +22,7 @@ skills/
 
 | Source | Skills | Count |
 |---|---|---|
-| mattpocock/skills v1.3.1 | ask-matt*, code-review, codebase-design, diagnosing-bugs, domain-modeling*, grill-me, grill-with-docs*, grilling, handoff, implement, implement-spec*, improve-codebase-architecture*, pr*, prototype, research, retro*, setup-matt-pocock-skills*, tdd*, teach, to-questionnaire, to-spec*, to-tickets*, triage*, wait-what, wayfinder*, wizard, writing-for-agents* | 27 |
+| mattpocock/skills (main) | ask-matt*, code-review, codebase-design, diagnosing-bugs, domain-modeling*, grill-me, grill-with-docs*, grilling, handoff, implement, implement-spec*, improve-codebase-architecture*, pr*, prototype, research, retro*, setup-matt-pocock-skills*, tdd*, teach, to-questionnaire, to-spec*, to-tickets*, triage*, wait-what, wayfinder*, wizard, writing-for-agents* | 27 |
 | cursor/plugins (pstack) | arena*, benchmark-checklist*, blast-radius*, bro, correct*, create-formal-verification-skill, create-verification-skill*, interrogate*, maintain-formal-verification-skill, maintain-verification-skill*, no-comments*, recall*, sharpen, show-me-your-work*, statechart*, swarm*, technical-writing, unslop, why* | 19 |
 | addyosmani/agent-skills | ci-cd-and-automation*, constraint-driven-development*, observability-and-instrumentation*, shipping-and-launch* | 4 |
 | thananon | debug-mantra, diagram-design*, management-talk*, post-mortem*, scrutinize* | 5 |
